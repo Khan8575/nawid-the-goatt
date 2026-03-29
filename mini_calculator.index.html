@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Calculator</title>
+    <style>
+        body {
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .calc {
+            display: flex;
+            background: #2b2b2b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        input {
+            width: 80px;
+            font-size: 20px;
+            text-align: center;
+            border: none;
+            background: #1e1e1e;
+            color: white;
+        }
+
+        button {
+            width: 60px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dark {
+            background: #3a3a3a;
+            color: white;
+        }
+
+        .orange {
+            background: orange;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calc">
+    <input id="display" value="0" readonly>
+    <button class="dark" onclick="press('.')">.</button>
+    <button class="dark" onclick="sqrt()">√</button>
+    <button class="orange" onclick="calculate()">=</button>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function press(value) {
+    display.value += value;
+}
+
+function calculate() {
+    display.value = eval(display.value);
+}
+
+function sqrt() {
+    display.value = Math.sqrt(display.value);
+}
+</script>
+
+</body>
+</html>
