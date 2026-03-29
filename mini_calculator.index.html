@@ -1,69 +1,122 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Mini Calculator</title>
+    <title>Full Calculator</title>
     <style>
         body {
-            background: transparent;
+            background: #1a1a1a;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            font-family: Arial;
         }
 
-        .calc {
-            display: flex;
+        .calculator {
             background: #2b2b2b;
+            padding: 10px;
             border-radius: 10px;
-            overflow: hidden;
         }
 
-        input {
-            width: 80px;
-            font-size: 20px;
-            text-align: center;
-            border: none;
+        #display {
+            width: 240px;
+            height: 60px;
+            font-size: 30px;
+            text-align: right;
+            margin-bottom: 10px;
             background: #1e1e1e;
             color: white;
+            border: none;
+            padding: 5px;
         }
 
         button {
-            width: 60px;
-            font-size: 20px;
+            width: 55px;
+            height: 55px;
+            font-size: 18px;
+            margin: 2px;
             border: none;
             cursor: pointer;
         }
 
-        .dark {
+        .num {
             background: #3a3a3a;
             color: white;
         }
 
-        .orange {
+        .op {
             background: orange;
             color: white;
         }
+
+        .top {
+            background: #b5b5b5;
+        }
     </style>
 </head>
-
 <body>
 
-<div class="calc">
+<div class="calculator">
     <input id="display" value="0" readonly>
-    <button class="dark" onclick="press('.')">.</button>
-    <button class="dark" onclick="sqrt()">√</button>
-    <button class="orange" onclick="calculate()">=</button>
+
+    <div>
+        <button class="top" onclick="clearAll()">AC</button>
+        <button class="top" onclick="changeSign()">+/-</button>
+        <button class="top" onclick="percent()">%</button>
+        <button class="op" onclick="press('/')">÷</button>
+    </div>
+
+    <div>
+        <button class="num" onclick="press('7')">7</button>
+        <button class="num" onclick="press('8')">8</button>
+        <button class="num" onclick="press('9')">9</button>
+        <button class="op" onclick="press('*')">×</button>
+    </div>
+
+    <div>
+        <button class="num" onclick="press('4')">4</button>
+        <button class="num" onclick="press('5')">5</button>
+        <button class="num" onclick="press('6')">6</button>
+        <button class="op" onclick="press('-')">-</button>
+    </div>
+
+    <div>
+        <button class="num" onclick="press('1')">1</button>
+        <button class="num" onclick="press('2')">2</button>
+        <button class="num" onclick="press('3')">3</button>
+        <button class="op" onclick="press('+')">+</button>
+    </div>
+
+    <div>
+        <button class="num" onclick="press('0')">0</button>
+        <button class="num" onclick="press('.')">.</button>
+        <button class="num" onclick="sqrt()">√</button>
+        <button class="op" onclick="calculate()">=</button>
+    </div>
 </div>
 
 <script>
 let display = document.getElementById("display");
 
 function press(value) {
-    display.value += value;
+    if (display.value === "0") display.value = value;
+    else display.value += value;
+}
+
+function clearAll() {
+    display.value = "0";
 }
 
 function calculate() {
     display.value = eval(display.value);
+}
+
+function percent() {
+    display.value = display.value / 100;
+}
+
+function changeSign() {
+    display.value = display.value * -1;
 }
 
 function sqrt() {
